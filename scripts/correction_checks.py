@@ -206,9 +206,9 @@ def reference(out, rows, pop):
 
 # ---------------------------------------------------------------- 年齢の差
 
-def age_difference(out, rows, pop):
-    """8つの年齢群の5月のIRRが等しいかの検定（Wald）と、切り方を変えたときの20〜29歳の順位"""
-    parts = [design(an.build_panel(rows, pop, a)) for a in AGES]
+def equal_may(rows, pop, kind):
+    """8つの年齢群の5月のIRRが等しいかの検定（Wald・準ポアソン）のP"""
+    parts = [design(an.build_panel(rows, pop, a), kind) for a in AGES]
     n, k = parts[0][1].shape
     X, R = np.zeros((8 * n, 8 * k)), np.zeros((7, 8 * k))
     for i, (_, x, _) in enumerate(parts):
@@ -217,7 +217,13 @@ def age_difference(out, rows, pop):
         R[i - 1, MAY], R[i - 1, i * k + MAY] = -1, 1
     fit = sm.GLM(np.concatenate([p[0] for p in parts]), X, family=sm.families.Poisson(),
                  offset=np.concatenate([p[2] for p in parts])).fit(scale="X2")
-    out["age_difference.p"] = float(fit.wald_test(R, use_f=False, scalar=True).pvalue)
+    return float(fit.wald_test(R, use_f=False, scalar=True).pvalue)
+
+
+def age_difference(out, rows, pop):
+    """年齢の差の検定（年のまっすぐな傾き・年ごとの項）と、切り方を変えたときの20〜29歳の順位"""
+    out["age_difference.p"] = equal_may(rows, pop, "line")
+    out["age_difference.year_terms.p"] = equal_may(rows, pop, "each")
     cuts = {"excl_covid": dict(exclude_years={2020, 2021, 2022, 2023})}
     cuts.update({name: dict(year_range=v) for name, v in ERAS.items()})
     for name, kw in cuts.items():
@@ -230,7 +236,7 @@ def age_difference(out, rows, pop):
 # ---------------------------------------------------------------- 原因
 
 def work_by_age(out, rows, pop):
-    """勤務の自殺に占める20〜29歳と30歳以上の割合の、5月と12月の比（準二項・年ごとの項）"""
+    """勤務の自殺の5月と12月の比を、20〜29歳と30歳以上で比べる（同じ月の中の割合の準二項と、別々の当てはめ）"""
     cell = {(int(r["year"]), int(r["month"]), r["age_group"]): int(r["work"])
             for r in rows if r["sex"] == "total"}
     ym = [(y, m) for y in range(2009, 2025) for m in range(1, 13)]
@@ -245,6 +251,14 @@ def work_by_age(out, rows, pop):
     dispersion = np.sum((young - n * q) ** 2 / (n * q * (1 - q))) / f.df_resid
     s = f.bse[MAY] * np.sqrt(dispersion)
     put(out, "work_young_vs_older", estimate(f.params[MAY], s, 2 * stats.norm.sf(abs(f.params[MAY] / s))))
+    # 2つの年齢群を別々に当てはめ（主分析と同じ年の傾き・準ポアソン）、5月のIRRの比をとる
+    fits = []
+    for count, size in ((young, people[:, 0]), (older, people[:, 1])):
+        panel = [{"year": v, "month": m, "count": c, "population": n} for (v, m), c, n in zip(ym, count, size)]
+        y, X, offset = design(panel)
+        fits.append(sm.GLM(y, X, family=sm.families.Poisson(), offset=offset).fit(scale="X2"))
+    b, s = fits[0].params[MAY] - fits[1].params[MAY], np.hypot(fits[0].bse[MAY], fits[1].bse[MAY])
+    put(out, "work_young_vs_older.separate", estimate(b, s, 2 * stats.norm.sf(abs(b / s))))
 
 
 def identified_cause(out, rows, pop):

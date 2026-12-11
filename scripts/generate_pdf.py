@@ -160,11 +160,12 @@ def build_table2(rows: list[dict]) -> str:
     html += "Monthly incidence rate ratios (IRR) from negative binomial "
     html += "regression (reference: December). All ages, 2009-2024. "
     html += "BH = Benjamini-Hochberg corrected significance. "
-    html += "HAC IRR = Newey-West heteroscedasticity- and "
-    html += "autocorrelation-consistent estimate.</p>"
+    html += "The last column gives the IRR of a Poisson model with a 95% CI "
+    html += "from Newey-West heteroscedasticity- and "
+    html += "autocorrelation-consistent (HAC) standard errors.</p>"
     html += "<table><thead><tr>"
     html += "<th>Month</th><th>IRR</th><th>95% CI</th>"
-    html += "<th>P</th><th>BH Sig.</th><th>HAC IRR</th>"
+    html += "<th>P</th><th>BH Sig.</th><th>Poisson IRR (HAC 95% CI)</th>"
     html += "</tr></thead><tbody>"
 
     for r in rows:
@@ -181,7 +182,8 @@ def build_table2(rows: list[dict]) -> str:
         html += f'<td class="num">{fmt(r["p_value"], is_pvalue=True)}</td>'
         sig = "Yes" if r["bh_significant"] == "True" else "No"
         html += f"<td>{sig}</td>"
-        html += f'<td class="num">{fmt(r["irr_hac"])}</td>'
+        html += f'<td class="num">{fmt(r["irr_hac"])} '
+        html += f'({fmt(r["hac_ci_low"])}-{fmt(r["hac_ci_high"])})</td>'
         html += "</tr>"
 
     html += "</tbody></table></div>"

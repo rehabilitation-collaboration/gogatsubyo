@@ -187,10 +187,10 @@ def sensitivity1_covid_exclusion(rows, pop):
             print(f"  {label:35s}: IRR={irr[0]:.3f} ({irr[1]:.3f}-{irr[2]:.3f}), p={irr[3]:.4f}, n={len(panel)}")
             results.append({
                 "analysis": label,
-                "may_irr": f"{irr[0]:.4f}",
-                "ci_low": f"{irr[1]:.4f}",
-                "ci_high": f"{irr[2]:.4f}",
-                "p_value": f"{irr[3]:.6f}",
+                "may_irr": irr[0],
+                "ci_low": irr[1],
+                "ci_high": irr[2],
+                "p_value": irr[3],
                 "n_observations": len(panel),
             })
     return results
@@ -217,10 +217,10 @@ def sensitivity2_era_comparison(rows, pop):
             print(f"  {label:30s}: May IRR={irr[0]:.3f} ({irr[1]:.3f}-{irr[2]:.3f}), p={irr[3]:.4f}")
             results.append({
                 "analysis": label,
-                "may_irr": f"{irr[0]:.4f}",
-                "ci_low": f"{irr[1]:.4f}",
-                "ci_high": f"{irr[2]:.4f}",
-                "p_value": f"{irr[3]:.6f}",
+                "may_irr": irr[0],
+                "ci_low": irr[1],
+                "ci_high": irr[2],
+                "p_value": irr[3],
                 "n_observations": len(panel),
             })
             era_irrs[label] = all_irrs
@@ -247,10 +247,10 @@ def sensitivity3_young_cause_deep_dive(rows, pop):
             print(f"  {cause_labels[cause]:>15s}: IRR={irr[0]:.3f} ({irr[1]:.3f}-{irr[2]:.3f}), p={irr[3]:.4f} {sig}")
             results.append({
                 "analysis": f"20-29: {cause_labels[cause]}",
-                "may_irr": f"{irr[0]:.4f}",
-                "ci_low": f"{irr[1]:.4f}",
-                "ci_high": f"{irr[2]:.4f}",
-                "p_value": f"{irr[3]:.6f}",
+                "may_irr": irr[0],
+                "ci_low": irr[1],
+                "ci_high": irr[2],
+                "p_value": irr[3],
                 "n_observations": len(panel),
             })
     return results
@@ -342,12 +342,12 @@ def main():
     print("\nKey findings:")
     print("1. COVID exclusion: Does May IRR change?")
     for r in r1:
-        print(f"   {r['analysis']}: IRR={r['may_irr']}")
+        print(f"   {r['analysis']}: IRR={r['may_irr']:.3f}")
 
     print("\n2. 20-29 cause breakdown:")
     for r in r3:
         sig = float(r['p_value']) < 0.05
-        print(f"   {r['analysis']}: IRR={r['may_irr']} {'(sig)' if sig else '(ns)'}")
+        print(f"   {r['analysis']}: IRR={r['may_irr']:.3f} {'(sig)' if sig else '(ns)'}")
 
 
 if __name__ == "__main__":

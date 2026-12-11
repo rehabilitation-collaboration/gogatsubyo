@@ -48,9 +48,9 @@ def fig1_monthly_rate():
     ax.annotate(f"May: {rates[4]:.1f}", xy=(5, rates[4] + sds[4]),
                 xytext=(5, rates[4] + sds[4] + 1.5),
                 ha="center", fontsize=9, fontweight="bold", color="#c0392b")
-    ax.annotate(f"Dec: {rates[11]:.1f}", xy=(12, rates[11]),
-                xytext=(12, rates[11] - 2.5),
-                ha="center", fontsize=9, color="#7f8c8d")
+    ax.annotate(f"Dec: {rates[11]:.1f}", xy=(12, rates[11] + sds[11]),
+                xytext=(12, rates[11] + sds[11] + 1.5),
+                ha="center", fontsize=9, color="#555555")
 
     ax.set_ylim(0, max(rates) + max(sds) + 4)
     ax.spines["top"].set_visible(False)

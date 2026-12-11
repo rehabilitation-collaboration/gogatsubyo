@@ -51,6 +51,7 @@ th, td {
 }
 th { background: #e8e8e8; font-weight: bold; }
 td.num { text-align: right; }
+p.ref { text-align: left; }
 hr { border: none; border-top: 1px solid #ccc; margin: 16pt 0; }
 img { max-width: 100%; height: auto; margin: 10pt 0; }
 strong { font-weight: bold; }
@@ -302,6 +303,7 @@ def convert():
         md_text,
         extensions=["tables", "smarty"],
     )
+    html_body = re.sub(r"<p>(\[\d+\] )", r'<p class="ref">\1', html_body)
 
     # Build tables from CSV
     t1_rows = read_csv(OUTPUT_DIR / "table1_descriptive.csv")

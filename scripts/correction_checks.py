@@ -260,6 +260,20 @@ def equal_may_independent(rows, pop, kind):
     return float(stats.chi2.sf(np.sum(w * (b - np.sum(w * b) / np.sum(w)) ** 2), len(b) - 1))
 
 
+def equal_may_independent_quasi(rows, pop, kind):
+    """同じく独立と見た検定のP。8つの年齢群を1つの準ポアソン（散らばりの倍率は共通）にまとめた形。これも下書きで使った"""
+    parts = [design(an.build_panel(rows, pop, a), kind) for a in AGES]
+    n, k = parts[0][1].shape
+    X, L = np.zeros((len(AGES) * n, len(AGES) * k)), np.zeros((len(AGES) - 1, len(AGES) * k))
+    for g, (_, own, _) in enumerate(parts):
+        X[g * n:(g + 1) * n, g * k:(g + 1) * k] = own
+        if g:
+            L[g - 1, MAY], L[g - 1, g * k + MAY] = -1, 1
+    f = sm.GLM(np.concatenate([q[0] for q in parts]), X, family=sm.families.Poisson(),
+               offset=np.concatenate([q[2] for q in parts])).fit(scale="X2")
+    return float(f.wald_test(L, use_f=False, scalar=True).pvalue)
+
+
 def age_difference(out, rows, pop):
     """年齢の差（年ごとの項と、年のまっすぐな傾き）と、切り方を変えたときの20〜29歳の順位"""
     y, people, year, month = by_age(rows, pop)
@@ -271,6 +285,7 @@ def age_difference(out, rows, pop):
         out[f"age_difference.without_70_79{name}.p"] = equal_may(y[keep], people[keep], year, month, kind)
         put(out, f"age_vs_others.20-29{name}", share_ratio(*two, year, month, kind))
         out[f"age_difference.independent{name}.p"] = equal_may_independent(rows, pop, kind)
+        out[f"age_difference.independent_quasi{name}.p"] = equal_may_independent_quasi(rows, pop, kind)
     cuts = {"excl_covid": dict(exclude_years={2020, 2021, 2022, 2023})}
     cuts.update({name: dict(year_range=v) for name, v in ERAS.items()})
     for name, kw in cuts.items():

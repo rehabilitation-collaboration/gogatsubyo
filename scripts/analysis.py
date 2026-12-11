@@ -218,12 +218,9 @@ def benjamini_hochberg(p_values: list[float], alpha=0.05) -> list[bool]:
     n = len(p_values)
     indexed = sorted(enumerate(p_values), key=lambda x: x[1])
     significant = [False] * n
-    for rank, (orig_idx, p) in enumerate(indexed, 1):
-        threshold = alpha * rank / n
-        if p <= threshold:
-            significant[orig_idx] = True
-        else:
-            break
+    passed = [rank for rank, (_, p) in enumerate(indexed, 1) if p <= alpha * rank / n]
+    for orig_idx, _ in indexed[:max(passed, default=0)]:
+        significant[orig_idx] = True
     return significant
 
 
@@ -258,9 +255,10 @@ def analysis1_monthly_irr(rows, pop):
 
         results.append({
             "month": m, "month_label": MONTH_LABELS[m - 1],
-            "irr": f"{irr_val:.4f}", "ci_low": f"{ci_lo:.4f}", "ci_high": f"{ci_hi:.4f}",
-            "p_value": f"{p:.6f}", "bh_significant": sig,
-            "irr_hac": hac_str,
+            "irr": irr_val, "ci_low": ci_lo, "ci_high": ci_hi,
+            "p_value": p, "bh_significant": sig,
+            "irr_hac": irr_hac[m][0], "hac_ci_low": irr_hac[m][1],
+            "hac_ci_high": irr_hac[m][2], "hac_p": irr_hac[m][3],
         })
 
     # CSV出力
@@ -298,10 +296,10 @@ def analysis2_age_subgroup(rows, pop):
 
         results.append({
             "age_group": AGE_DISPLAY[age],
-            "may_irr": f"{may_irr:.4f}",
-            "ci_low": f"{ci_lo:.4f}",
-            "ci_high": f"{ci_hi:.4f}",
-            "p_value": f"{p:.6f}",
+            "may_irr": may_irr,
+            "ci_low": ci_lo,
+            "ci_high": ci_hi,
+            "p_value": p,
         })
 
     # BH補正
@@ -342,10 +340,10 @@ def analysis3_cause_subgroup(rows, pop):
 
         results.append({
             "cause": CAUSE_LABELS[cause],
-            "may_irr": f"{may_irr:.4f}",
-            "ci_low": f"{ci_lo:.4f}",
-            "ci_high": f"{ci_hi:.4f}",
-            "p_value": f"{p:.6f}",
+            "may_irr": may_irr,
+            "ci_low": ci_lo,
+            "ci_high": ci_hi,
+            "p_value": p,
         })
 
     bh_sig = benjamini_hochberg(p_vals)

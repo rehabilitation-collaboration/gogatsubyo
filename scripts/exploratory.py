@@ -270,12 +270,12 @@ def table1_descriptive(rows, pop):
                 output_rows.append({
                     "age_group": age,
                     "month": month,
-                    "mean_count": f"{np.mean(counts):.1f}",
-                    "sd_count": f"{np.std(counts):.1f}",
+                    "mean_count": np.mean(counts),
+                    "sd_count": np.std(counts),
                     "min_count": min(counts),
                     "max_count": max(counts),
-                    "mean_rate": f"{np.mean(rates):.2f}" if rates else "",
-                    "sd_rate": f"{np.std(rates):.2f}" if rates else "",
+                    "mean_rate": np.mean(rates) if rates else "",
+                    "sd_rate": np.std(rates) if rates else "",
                     "n_years": len(counts),
                 })
 

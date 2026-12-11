@@ -2,7 +2,7 @@
 Phase 5: 論文用Figure生成
 Figure 1: Monthly suicide rate pattern (bar chart)
 Figure 2: Forest plot of May IRR by subgroup (age + cause)
-Figure 3: Era comparison of monthly IRR patterns
+Figure 3: May IRR in three eras
 """
 
 import csv
@@ -48,9 +48,9 @@ def fig1_monthly_rate():
     ax.annotate(f"May: {rates[4]:.1f}", xy=(5, rates[4] + sds[4]),
                 xytext=(5, rates[4] + sds[4] + 1.5),
                 ha="center", fontsize=9, fontweight="bold", color="#c0392b")
-    ax.annotate(f"Dec: {rates[11]:.1f}", xy=(12, rates[11]),
-                xytext=(12, rates[11] - 2.5),
-                ha="center", fontsize=9, color="#7f8c8d")
+    ax.annotate(f"Dec: {rates[11]:.1f}", xy=(12, rates[11] + sds[11]),
+                xytext=(12, rates[11] + sds[11] + 1.5),
+                ha="center", fontsize=9, color="#555555")
 
     ax.set_ylim(0, max(rates) + max(sds) + 4)
     ax.spines["top"].set_visible(False)
@@ -131,7 +131,7 @@ def fig2_forest_plot():
     ax.set_yticklabels(labels, fontsize=10)
     ax.set_xlabel("Incidence Rate Ratio (May vs December)", fontsize=11)
     ax.set_title("May IRR by Subgroup\n(Negative Binomial Regression, BH-corrected)",
-                 fontsize=12, pad=10)
+                 fontsize=12, pad=28)
     ax.set_xlim(0.6, 2.4)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -153,7 +153,7 @@ def fig2_forest_plot():
 
 
 def fig3_era_comparison():
-    """Figure 3: Era comparison of monthly IRR patterns."""
+    """Figure 3: May IRR in three eras."""
     with open(OUTPUT_DIR / "table5_sensitivity.csv") as f:
         rows = list(csv.DictReader(f))
 
@@ -199,7 +199,7 @@ def fig3_era_comparison():
     ax.set_xticks(list(x))
     ax.set_xticklabels(short_names, fontsize=11)
     ax.set_ylabel("May IRR (vs December)", fontsize=11)
-    ax.set_title("Temporal Stability of May Suicide IRR Across Three Eras",
+    ax.set_title("May Suicide IRR in Three Eras",
                  fontsize=12, pad=10)
     ax.set_ylim(1.0, 1.5)
     ax.spines["top"].set_visible(False)

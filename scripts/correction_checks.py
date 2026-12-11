@@ -170,8 +170,10 @@ def spring_fits(panel):
 def spring(out, rows, pop):
     for k, v in spring_fits(an.build_panel(rows, pop)).items():
         put(out, f"spring.{k}", v)
-    for a in AGES:
-        put(out, f"spring_age.{a}", spring_fits(an.build_panel(rows, pop, a))["nb.may"])
+    by_age = {a: spring_fits(an.build_panel(rows, pop, a))["nb.may"] for a in AGES}
+    q = multipletests([by_age[a]["p"] for a in AGES], .05, "fdr_bh")[1]
+    for a, v in zip(AGES, q):
+        put(out, f"spring_age.{a}", dict(by_age[a], q=v))
     for a in ("all", "20-29"):
         put(out, f"spring_work.{a}", spring_fits(an.build_cause_panel(rows, "work", a))["nb.may"])
 

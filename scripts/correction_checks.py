@@ -209,20 +209,57 @@ def reference(out, rows, pop):
 
 # ---------------------------------------------------------------- 年齢の差
 
-def equal_may(rows, pop, kind):
-    """8つの年齢群の5月のIRRが等しいかの検定のP（群ごとの負の二項回帰の係数と標準誤差から。カイ二乗・自由度7）"""
-    fits = []
-    for a in AGES:
-        y, X, offset = design(an.build_panel(rows, pop, a), kind)
-        fits.append(nb2(y, X, offset))
-    b, w = np.array([f.params[MAY] for f in fits]), np.array([f.bse[MAY] ** -2 for f in fits])
-    return float(stats.chi2.sf(np.sum(w * (b - np.sum(w * b) / np.sum(w)) ** 2), len(b) - 1))
+def by_age(rows, pop, column="total_suicides"):
+    """8つの年齢群 × 192か月の数と人口。年と月も返す"""
+    cell = {(int(r["year"]), int(r["month"]), r["age_group"]): int(r[column]) for r in rows if r["sex"] == "total"}
+    ym = [(v, m) for v in range(2009, 2025) for m in range(1, 13)]
+    y = np.array([[cell[(v, m, a)] for v, m in ym] for a in AGES], float)
+    people = np.array([[pop[(v, an.AGE_MAP[a])] for v, _ in ym] for a in AGES])
+    return y, people, *np.array(ym).T
+
+
+def share_ratio(y, people, year, month, kind):
+    """
+    2つの群（y・people の1行目と2行目）の5月のIRRの比（1行目÷2行目）。同じ月の中の割合の準二項なので、
+    2つの群が同じ月に一緒に増減する分は打ち消し合う
+    """
+    X = np.c_[np.ones(len(year)), month_dummies(month, range(1, 12)), year_part(year, kind)]
+    f = sm.GLM(y.T, X, family=sm.families.Binomial(), offset=np.log(people[0] / people[1])).fit()
+    n, q = y.sum(0), f.fittedvalues
+    dispersion = np.sum((y[0] - n * q) ** 2 / (n * q * (1 - q))) / f.df_resid
+    s = f.bse[MAY] * np.sqrt(dispersion)
+    return estimate(f.params[MAY], s, 2 * stats.norm.sf(abs(f.params[MAY] / s)))
+
+
+def equal_may(y, people, year, month, kind):
+    """
+    年齢群（y・people の行）の5月のIRRが全部等しいかの検定のP（カイ二乗）。192か月それぞれの項（全部の群に
+    共通の増減）と、群ごとの年と月の項を入れた準ポアソン。share_ratio を3つ以上の群にした形
+    """
+    groups, months = y.shape
+    own = np.c_[np.ones(months), month_dummies(month, range(1, 12)), year_part(year, kind)]
+    width = own.shape[1]
+    X = np.zeros((groups * months, months + (groups - 1) * width))
+    X[:, :months] = np.tile(np.eye(months), (groups, 1))
+    L = np.zeros((groups - 1, X.shape[1]))
+    for g in range(1, groups):
+        first = months + (g - 1) * width
+        X[g * months:(g + 1) * months, first:first + width] = own
+        L[g - 1, first + MAY] = 1
+    f = sm.GLM(y.ravel(), X, family=sm.families.Poisson(), offset=np.log(people.ravel())).fit(scale="X2")
+    return float(f.wald_test(L, use_f=False, scalar=True).pvalue)
 
 
 def age_difference(out, rows, pop):
-    """年齢の差の検定（年のまっすぐな傾き・年ごとの項）と、切り方を変えたときの20〜29歳の順位"""
-    out["age_difference.p"] = equal_may(rows, pop, "line")
-    out["age_difference.year_terms.p"] = equal_may(rows, pop, "each")
+    """年齢の差（年ごとの項と、年のまっすぐな傾き）と、切り方を変えたときの20〜29歳の順位"""
+    y, people, year, month = by_age(rows, pop)
+    keep = [i for i, a in enumerate(AGES) if a != "70-79"]
+    young = AGES.index("20-29")
+    two = [np.array([v[young], np.delete(v, young, 0).sum(0)]) for v in (y, people)]
+    for kind, name in (("each", ""), ("line", ".trend")):
+        out[f"age_difference{name}.p"] = equal_may(y, people, year, month, kind)
+        out[f"age_difference.without_70_79{name}.p"] = equal_may(y[keep], people[keep], year, month, kind)
+        put(out, f"age_vs_others.20-29{name}", share_ratio(*two, year, month, kind))
     cuts = {"excl_covid": dict(exclude_years={2020, 2021, 2022, 2023})}
     cuts.update({name: dict(year_range=v) for name, v in ERAS.items()})
     for name, kw in cuts.items():
@@ -235,31 +272,14 @@ def age_difference(out, rows, pop):
 # ---------------------------------------------------------------- 原因
 
 def work_by_age(out, rows, pop):
-    """勤務の自殺の5月と12月の比を、20〜29歳と30歳以上で比べる（同じ月の中の割合の準二項と、別々の当てはめ）"""
-    cell = {(int(r["year"]), int(r["month"]), r["age_group"]): int(r["work"])
-            for r in rows if r["sex"] == "total"}
-    ym = [(y, m) for y in range(2009, 2025) for m in range(1, 13)]
-    young = np.array([cell[(y, m, "20-29")] for y, m in ym], float)
-    older = np.array([sum(cell[(y, m, a)] for a in AGES[2:]) for y, m in ym], float)
-    people = np.array([[pop[(y, "20-29")], sum(pop[(y, an.AGE_MAP[a])] for a in AGES[2:])] for y, _ in ym])
-    year, month = np.array(ym).T
-    X = np.c_[np.ones(len(ym)), month_dummies(month, range(1, 12)), year_part(year, "each")]
-    f = sm.GLM(np.c_[young, older], X, family=sm.families.Binomial(),
-               offset=np.log(people[:, 0] / people[:, 1])).fit()
-    n, q = young + older, f.fittedvalues
-    dispersion = np.sum((young - n * q) ** 2 / (n * q * (1 - q))) / f.df_resid
-    s = f.bse[MAY] * np.sqrt(dispersion)
-    out["work_under_20.n"] = sum(cell[(y, m, "under_20")] for y, m in ym)
+    """勤務の自殺の5月と12月の比を、20〜29歳と30歳以上で比べる（年ごとの項と、年のまっすぐな傾き）"""
+    y, people, year, month = by_age(rows, pop, "work")
+    out["work_under_20.n"] = int(y[AGES.index("under_20")].sum())
     put(out, "work_under_20", from_fit(an.fit_nb_regression(an.build_cause_panel(rows, "work", "under_20"))[MAY]))
-    put(out, "work_young_vs_older", estimate(f.params[MAY], s, 2 * stats.norm.sf(abs(f.params[MAY] / s))))
-    # 2つの年齢群を別々に当てはめ（主分析と同じ年の傾き・準ポアソン）、5月のIRRの比をとる
-    fits = []
-    for count, size in ((young, people[:, 0]), (older, people[:, 1])):
-        panel = [{"year": v, "month": m, "count": c, "population": n} for (v, m), c, n in zip(ym, count, size)]
-        y, X, offset = design(panel)
-        fits.append(sm.GLM(y, X, family=sm.families.Poisson(), offset=offset).fit(scale="X2"))
-    b, s = fits[0].params[MAY] - fits[1].params[MAY], np.hypot(fits[0].bse[MAY], fits[1].bse[MAY])
-    put(out, "work_young_vs_older.separate", estimate(b, s, 2 * stats.norm.sf(abs(b / s))))
+    young = AGES.index("20-29")
+    two = [np.array([v[young], v[young + 1:].sum(0)]) for v in (y, people)]
+    put(out, "work_young_vs_older", share_ratio(*two, year, month, "each"))
+    put(out, "work_young_vs_older.trend", share_ratio(*two, year, month, "line"))
 
 
 def identified_cause(out, rows, pop):

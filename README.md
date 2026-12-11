@@ -11,7 +11,7 @@ This repository contains the data, analysis code, and manuscript for our study e
 ## Key Findings
 
 - May suicides are significantly elevated relative to December (IRR=1.282, P<0.001); no difference from March was detected in all ages, but May was higher than March under age 20 and at 80 and over
-- The 20–29 age group has the lowest May estimate, but whether the age groups differ depends on the model
+- The 20–29 age group has the lowest May estimate, but it is not detectably different from that of the other ages combined; the age groups differ mainly because the estimate is highest at 70–79
 - Work-related suicides rise in May, also among 20–29-year-olds, but so do suicides with several other causes, and no difference from March was detected; whether school-related suicides exceed those in December depends on the model, and they are less frequent in May than in March
 - These data neither confirm nor refute gogatsubyo
 

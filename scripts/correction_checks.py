@@ -176,6 +176,7 @@ def spring(out, rows, pop):
         put(out, f"spring_age.{a}", dict(by_age[a], q=v))
     for a in ("all", "20-29"):
         put(out, f"spring_work.{a}", spring_fits(an.build_cause_panel(rows, "work", a))["nb.may"])
+    put(out, "spring_school.all", spring_fits(an.build_cause_panel(rows, "school", "all"))["nb.may"])
 
 
 def days(out, rows, pop):
@@ -209,17 +210,13 @@ def reference(out, rows, pop):
 # ---------------------------------------------------------------- 年齢の差
 
 def equal_may(rows, pop, kind):
-    """8つの年齢群の5月のIRRが等しいかの検定（Wald・準ポアソン）のP"""
-    parts = [design(an.build_panel(rows, pop, a), kind) for a in AGES]
-    n, k = parts[0][1].shape
-    X, R = np.zeros((8 * n, 8 * k)), np.zeros((7, 8 * k))
-    for i, (_, x, _) in enumerate(parts):
-        X[i * n:(i + 1) * n, i * k:(i + 1) * k] = x
-    for i in range(1, 8):
-        R[i - 1, MAY], R[i - 1, i * k + MAY] = -1, 1
-    fit = sm.GLM(np.concatenate([p[0] for p in parts]), X, family=sm.families.Poisson(),
-                 offset=np.concatenate([p[2] for p in parts])).fit(scale="X2")
-    return float(fit.wald_test(R, use_f=False, scalar=True).pvalue)
+    """8つの年齢群の5月のIRRが等しいかの検定のP（群ごとの負の二項回帰の係数と標準誤差から。カイ二乗・自由度7）"""
+    fits = []
+    for a in AGES:
+        y, X, offset = design(an.build_panel(rows, pop, a), kind)
+        fits.append(nb2(y, X, offset))
+    b, w = np.array([f.params[MAY] for f in fits]), np.array([f.bse[MAY] ** -2 for f in fits])
+    return float(stats.chi2.sf(np.sum(w * (b - np.sum(w * b) / np.sum(w)) ** 2), len(b) - 1))
 
 
 def age_difference(out, rows, pop):
@@ -252,6 +249,8 @@ def work_by_age(out, rows, pop):
     n, q = young + older, f.fittedvalues
     dispersion = np.sum((young - n * q) ** 2 / (n * q * (1 - q))) / f.df_resid
     s = f.bse[MAY] * np.sqrt(dispersion)
+    out["work_under_20.n"] = sum(cell[(y, m, "under_20")] for y, m in ym)
+    put(out, "work_under_20", from_fit(an.fit_nb_regression(an.build_cause_panel(rows, "work", "under_20"))[MAY]))
     put(out, "work_young_vs_older", estimate(f.params[MAY], s, 2 * stats.norm.sf(abs(f.params[MAY] / s))))
     # 2つの年齢群を別々に当てはめ（主分析と同じ年の傾き・準ポアソン）、5月のIRRの比をとる
     fits = []

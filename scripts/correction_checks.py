@@ -250,6 +250,16 @@ def equal_may(y, people, year, month, kind):
     return float(f.wald_test(L, use_f=False, scalar=True).pvalue)
 
 
+def equal_may_independent(rows, pop, kind):
+    """
+    年齢群を互いに独立と見た検定のP（群ごとの負の二項回帰の5月の係数と標準誤差から。カイ二乗・自由度7）。
+    訂正版の下書きで使った形。群どうしが一緒に増減する分を入れていないので、差を見つけにくい
+    """
+    fits = [nb2(*design(an.build_panel(rows, pop, a), kind)) for a in AGES]
+    b, w = np.array([f.params[MAY] for f in fits]), np.array([f.bse[MAY] ** -2 for f in fits])
+    return float(stats.chi2.sf(np.sum(w * (b - np.sum(w * b) / np.sum(w)) ** 2), len(b) - 1))
+
+
 def age_difference(out, rows, pop):
     """年齢の差（年ごとの項と、年のまっすぐな傾き）と、切り方を変えたときの20〜29歳の順位"""
     y, people, year, month = by_age(rows, pop)
@@ -260,6 +270,7 @@ def age_difference(out, rows, pop):
         out[f"age_difference{name}.p"] = equal_may(y, people, year, month, kind)
         out[f"age_difference.without_70_79{name}.p"] = equal_may(y[keep], people[keep], year, month, kind)
         put(out, f"age_vs_others.20-29{name}", share_ratio(*two, year, month, kind))
+        out[f"age_difference.independent{name}.p"] = equal_may_independent(rows, pop, kind)
     cuts = {"excl_covid": dict(exclude_years={2020, 2021, 2022, 2023})}
     cuts.update({name: dict(year_range=v) for name, v in ERAS.items()})
     for name, kw in cuts.items():

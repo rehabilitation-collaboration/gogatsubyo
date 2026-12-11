@@ -144,6 +144,7 @@ def parse_new_format(sheet: xlrd.sheet.Sheet, year: int, month: int) -> list[dic
 
         # 年齢グループの更新
         if age_str:
+            current_age = None  # 「不詳」のように、どの年齢群でもない見出しの行を前の群に入れない
             if age_str == "総数":
                 current_age = "all"
             else:

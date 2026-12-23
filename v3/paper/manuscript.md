@@ -48,11 +48,7 @@ The same comparisons were made under age 20, at ages 20 to 29 and at 30 or older
 
 ### Changes from earlier versions
 
-The analyses were not registered. They were fixed in writing before they were run, but after the results of the earlier versions were known. An audit in December 2026 had also already compared May with other months by age group.
-
-Two things were changed after the results were seen. First, the plan was to compare May with April and June added together, which gave a ratio of 1.03 (1.00 to 1.07) in all ages. We separated the two months because only June was clearly lower than May. Second, the plan also compared each month with the other eleven. We left this out because the other months include December, whose numbers are too low from 2018.
-
-The version of 11 December had also tested whether the rise from December to May in suicides linked to work problems differed by age. It found a larger rise at ages 20 to 29 than at older ages (P = 0.02, or 0.05 in a second model). This test needs December as the reference, so it was not repeated.
+The analyses were not registered. They were fixed in writing before they were run, but after the results of the earlier versions were known. An audit in December 2026 had also already compared May with other months by age group. Table 2 lists the changes from the earlier versions and from the plan.
 
 ## Results
 
@@ -104,6 +100,10 @@ This study has four main limitations. First, monthly numbers cannot show changes
 **Table 1.** Suicides per day in May relative to other months of the same years. Persons of unknown age are counted only in all ages. The rows by problem count records, not persons. CI, confidence interval.
 
 [[Table 1: ../results/table1.md]]
+
+**Table 2.** Changes from the earlier versions and from the plan of this version. Before and after refer to the results of this version. Ratios are for May in all ages, with 95% confidence intervals.
+
+[[Table 2: ../results/table2.md]]
 
 **Figure 1.** Suicides per day by month, 2009 to 2024. May is marked. In all ages, December numbers from 2018 are low relative to the Vital Statistics. The vertical scales differ.
 

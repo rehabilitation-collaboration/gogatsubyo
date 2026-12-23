@@ -19,7 +19,7 @@ Each row the audit asked to fix, where it was fixed, and what was done.
 | sweep-E-gogatsubyo-01 | Corrected in the text | A lack of difference between May and March was taken to show one spring peak. The text now reports the ratios with intervals and does not say this. |
 | sweep-E-gogatsubyo-02 | Corrected in the text | Most university entrants are younger than 20, but only ages 20 to 29 were taken as the group concerned. Both groups are now reported. |
 | sweep-E-gogatsubyo-03 | Corrected in the text | The rise in suicides linked to work problems was left out of the conclusions. It is now in the abstract with its interval. |
-| sweep-D-gogatsubyo-05 | Corrected in the text | Suicides under age 20 were said to follow the general spring pattern. The text now says that they were highest in September and April. |
+| sweep-D-gogatsubyo-05 | Corrected in the text | Suicides under age 20 were said to follow the general spring pattern. The text no longer says so. |
 | sweep-F-gogatsubyo-01 | Corrected in the text | Suicides without a known reason were left out without saying so. Methods give their number. |
 | sweep-I-gogatsubyo-01 | Corrected in the text | The study was called the first test of gogatsubyo. The claim is removed, and an earlier survey is cited. |
 | sweep-I-gogatsubyo-02 | Corrected in the text | Three studies were said to agree with the results although they differ or concern something else. Two are now cited only for what they found. |

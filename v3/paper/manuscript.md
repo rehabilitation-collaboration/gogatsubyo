@@ -48,7 +48,7 @@ The same comparisons were made under age 20, at ages 20 to 29 and at 30 or older
 
 ### Changes from earlier versions
 
-The analyses were not registered. They were fixed in writing before they were run, but after the results of the earlier versions were known. An audit in December 2026 had also already compared May with other months by age group. Table 2 lists the changes from the earlier versions and from the plan.
+The analyses were not registered. They were fixed in writing before they were run, but after the results of the earlier versions were known. An audit in December 2026 had also already compared May with other months by age group. Table 2 lists the main changes from the earlier versions and from the plan; CORRECTIONS.md in the repository lists every corrected item.
 
 ## Results
 
@@ -101,7 +101,7 @@ This study has four main limitations. First, monthly numbers cannot show changes
 
 [[Table 1: ../results/table1.md]]
 
-**Table 2.** Changes from the earlier versions and from the plan of this version. Before and after refer to the results of this version. Ratios are for May in all ages, with 95% confidence intervals.
+**Table 2.** Main changes from the earlier versions and from the plan of this version. Before and after refer to the results of this version. Ratios are for May in all ages, with 95% confidence intervals.
 
 [[Table 2: ../results/table2.md]]
 

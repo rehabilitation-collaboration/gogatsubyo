@@ -45,7 +45,7 @@ Each row the audit asked to fix, where it was fixed, and what was done.
 | sweep-D-gogatsubyo-02 | Claim removed | December was said to be always the lowest month, and May always among the top two. Neither held in every year. The statements are removed. |
 | sweep-D-gogatsubyo-04 | Claim removed | The captions of two figures described other figures. The figures are replaced. |
 | sweep-A-gogatsubyo-01 | Claim removed | The tables were said not to give numbers by sex and reason before 2022. They do. The statement is removed. |
-| sweep-A-gogatsubyo-02 | Claim removed | The rise linked to work problems was said not to be specific to young adults, without a test. The version of 11 December tested it and found a larger rise at ages 20 to 29 in one of two models. Methods say so, and the results are not repeated. |
+| sweep-A-gogatsubyo-02 | Claim removed | The rise linked to work problems was said not to be specific to young adults, without a test. The version of 11 December tested it and found a larger rise at ages 20 to 29 in one of two models. Table 2 says so, and the test is not repeated. |
 | sweep-I-gogatsubyo-03 | Claim removed | An explanation of the spring peak was cited to works that do not contain it. The passage is removed. |
 | sweep-I-gogatsubyo-04 | Claim removed | A work of 1897 was cited for a spring peak although it describes a summer peak. The citation is removed. |
 | sweep-I-gogatsubyo-06 | Claim removed | One paper was cited for a definition of gogatsubyo that it does not give. It is no longer cited. |

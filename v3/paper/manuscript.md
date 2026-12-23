@@ -18,7 +18,7 @@ End of Notice.
 
 Background: Gogatsubyo ("May sickness") is a Japanese term for low mood and loss of motivation in new students and employees some weeks after the April start of the school and business year. We examined whether suicides are more frequent in May than in the months around it.
 
-Methods: We used national police-based counts of 377,688 suicides by month from 2009 to 2024. Daily numbers in May were compared with those in March, April and June of the same years by conditional Poisson regression. The plan had combined April and June.
+Methods: We used national police-based counts of 377,688 suicides by month from 2009 to 2024. Daily numbers in May were compared with March, April and June of the same years by conditional Poisson regression. April and June were separated after the results were seen.
 
 Results: In all ages, suicides per day in May were 1.00 times those in March (95% CI 0.94 to 1.06), 1.03 (0.98 to 1.07) times April and 1.04 (1.01 to 1.07) times June. Under age 20 the ratio was 1.20 (1.07 to 1.35) to March and 0.96 (0.86 to 1.07) to June. At ages 20 to 29 it was 1.03 (0.97 to 1.09) to June, and 1.17 (0.95 to 1.44) for suicides linked to work problems. In all ages, suicides linked to school problems were less frequent in May than in March and April.
 
@@ -48,9 +48,11 @@ The same comparisons were made under age 20, at ages 20 to 29 and at 30 or older
 
 ### Changes from earlier versions
 
-The analyses were not registered. Except for one change given below, they were fixed in writing before they were run, but after the results of the earlier versions were known. An audit in December 2026 had already compared May with other months by age group. The plan was to compare May with March, and with April and June added together, which gave a ratio of 1.03 (1.00 to 1.07) in all ages. After seeing the results we separated April and June, because only June was clearly lower than May.
+The analyses were not registered. They were fixed in writing before they were run, but after the results of the earlier versions were known. An audit in December 2026 had also already compared May with other months by age group.
 
-For suicides linked to work problems, the version of 11 December found a larger rise from December to May at ages 20 to 29 than at older ages (P = 0.02). With a linear trend in place of terms for each year, P was 0.05. We did not repeat this test, because December is no longer the reference.
+Two things were changed after the results were seen. First, the plan was to compare May with April and June added together, which gave a ratio of 1.03 (1.00 to 1.07) in all ages. We separated the two months because only June was clearly lower than May. Second, the plan also compared each month with the other eleven. We left this out because the other months include December, whose numbers are too low from 2018.
+
+The version of 11 December had also tested whether the rise from December to May in suicides linked to work problems differed by age. It found a larger rise at ages 20 to 29 than at older ages (P = 0.02, or 0.05 in a second model). This test needs December as the reference, so it was not repeated.
 
 ## Results
 
@@ -64,7 +66,7 @@ Without 2020 to 2023 the ratios in all ages were 1.01 (0.93 to 1.09) to March, 1
 
 ## Discussion
 
-May belonged to the months with the most suicides, from March to May, and did not stand out from the other two. The lower number in June is compatible with a spring season and with gogatsubyo, and the data cannot tell them apart. Under age 20 and at ages 20 to 29, May was not clearly higher than April or June, but the intervals include rises of more than 5%.
+May belonged to the months with the most suicides, from March to May, and did not stand out from the other two. The lower number in June is compatible with a spring season and with gogatsubyo, and the data cannot tell them apart. Under age 20, May was higher than March but not clearly higher than April or June. At ages 20 to 29 it was not clearly higher than any of the three months. In both groups the intervals against April and June include rises of more than 5% (Table 1).
 
 This does not show that gogatsubyo does not exist. The term describes low mood and loss of motivation, which suicide counts do not measure. It is said to affect new students and employees, whom these data do not identify. An increase limited to them could be hidden among all people of the same age.
 

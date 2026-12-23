@@ -89,7 +89,7 @@ def main() -> None:
     data = json.loads(RESULTS.read_text())
     data["notice_date"] = "24 December 2026"
     data["unknown_share"] = data["unknown_reason"] / data["suicides"]
-    data["work_young_upper"] = 100 * (data["reasons"]["work_20_29"]["april_june"]["ci"][1] - 1)
+    data["work_young_upper"] = 100 * (data["reasons"]["work_20_29"]["june"]["ci"][1] - 1)
     text = fill((HERE / "template.md").read_text(encoding="utf-8"), data)
     left = re.findall(r"\{\{.*?\}\}", text)
     if left:

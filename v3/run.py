@@ -19,11 +19,10 @@ def compare(t, case, control):
     p = lambda b: r * np.exp(b) / (1 + r * np.exp(b)); b = optimize.brentq(lambda b: (y - n * p(b)).sum(), -4, 4); q = p(b)
     se = np.sqrt(((y - n * q) ** 2).sum() * G / (G - 1)) / (n * q * (1 - q)).sum(); h = stats.t.ppf(0.975, G - 1) * se
     return {"ratio": np.exp(b), "ci": [np.exp(b - h), np.exp(b + h)], "p": 2 * stats.t.sf(abs(b / se), G - 1), "se_log": se, "years": G, "case": int(y.sum()), "control": int((n - y).sum())}
-def may(t): return {"april_june": compare(t, [5], [4, 6]), "march": compare(t, [5], [3])}
+def may(t): return {"march": compare(t, [5], [3]), "april": compare(t, [5], [4]), "june": compare(t, [5], [6]), "april_june": compare(t, [5], [4, 6])}
 ALL = series(["all"], "total_suicides"); out = {"suicides": int(ALL.values.sum()), "months": int(ALL.size), "years": len(ALL)}
 out["all_ages"] = may(ALL); out["month_vs_other_months"] = {m: compare(ALL, [m], [k for k in range(1, 13) if k != m]) for m in range(1, 13)}
 out["per_day"] = {m: float((ALL[m].sum() / days[m].sum())) for m in range(1, 13)}
-out["may_above_april_june_years"] = int(((ALL[5] / days[5]) > ((ALL[4] + ALL[6]) / (days[4] + days[6]))).sum())
 AGES = {"under_20": ["under_20"], "20_29": ["20-29"], "30_over": OVER30}
 out["ages"] = {k: {**may(series(v, "total_suicides")), "suicides": int(series(v, "total_suicides").values.sum()), "per_day": {m: float(series(v, "total_suicides")[m].sum() / days[m].sum()) for m in range(1, 13)}} for k, v in AGES.items()}
 R = [("work", "all", ["all"]), ("work", "20_29", ["20-29"]), ("school", "all", ["all"]), ("school", "under_20", ["under_20"]), ("school", "20_29", ["20-29"])]

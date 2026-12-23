@@ -7,7 +7,7 @@ Each row the audit asked to fix, where it was fixed, and what was done.
 | dot-gogatsubyo-01 | Fixed in the analysis | Suicides of unknown age in 2022 to 2024 had been added to the oldest group. They are now counted only in all ages. |
 | dot-gogatsubyo-05 | Fixed in the analysis | The comparison of May with March used a model that the text did not name. All comparisons now use one method, given in Methods. |
 | dot-gogatsubyo-10 | Fixed in the analysis | All months were treated as equally long. Numbers are now per day. |
-| sweep-B-gogatsubyo-01 | Fixed in the analysis | December counts are incomplete from 2018, and December was the reference month. May is now compared with April and June and with March. The notice says so. |
+| sweep-B-gogatsubyo-01 | Fixed in the analysis | December counts are incomplete from 2018, and December was the reference month. May is now compared with March, April and June. The notice says so. |
 | sweep-C-gogatsubyo-01 | Fixed in the analysis | Standard errors that allow for correlated months were said to confirm the results, but only unchanged estimates were shown. Standard errors are now clustered by year in every comparison. |
 | sweep-C-gogatsubyo-02 | Fixed in the analysis | The change in recording rules in 2022 was said not to matter, but it changed some results by kind of problem. Only months of the same year are now compared. |
 | sweep-C-gogatsubyo-03 | Fixed in the analysis | December was chosen as the reference because it was the lowest month in the same data. It is no longer the reference. |
@@ -45,7 +45,7 @@ Each row the audit asked to fix, where it was fixed, and what was done.
 | sweep-D-gogatsubyo-02 | Claim removed | December was said to be always the lowest month, and May always among the top two. Neither held in every year. The statements are removed. |
 | sweep-D-gogatsubyo-04 | Claim removed | The captions of two figures described other figures. The figures are replaced. |
 | sweep-A-gogatsubyo-01 | Claim removed | The tables were said not to give numbers by sex and reason before 2022. They do. The statement is removed. |
-| sweep-A-gogatsubyo-02 | Claim removed | The rise linked to work problems was said not to be specific to young adults, without a test. The statement is removed. |
+| sweep-A-gogatsubyo-02 | Claim removed | The rise linked to work problems was said not to be specific to young adults, without a test. The version of 11 December tested it and found a larger rise at ages 20 to 29 in one of two models. Methods say so, and the results are not repeated. |
 | sweep-I-gogatsubyo-03 | Claim removed | An explanation of the spring peak was cited to works that do not contain it. The passage is removed. |
 | sweep-I-gogatsubyo-04 | Claim removed | A work of 1897 was cited for a spring peak although it describes a summer peak. The citation is removed. |
 | sweep-I-gogatsubyo-06 | Claim removed | One paper was cited for a definition of gogatsubyo that it does not give. It is no longer cited. |

@@ -1,4 +1,4 @@
-# Suicides in May in Japan, 2009 to 2024: a comparison with neighbouring months in relation to gogatsubyo ("May sickness")
+# Suicides in May in Japan, 2009 to 2024: a comparison with March, April and June in relation to gogatsubyo ("May sickness")
 
 Mizuki Shirai, MHS
 
@@ -10,19 +10,19 @@ Corresponding author: Mizuki Shirai, rehabilitation.collaboration@gmail.com. ORC
 
 Date of this notice: {{notice_date|s}}.
 
-This is a corrected and rewritten version of the paper first posted on SSRN on 20 July 2026 (abstract 7112321). The first version concluded that suicide data do not support gogatsubyo, which went beyond its results. A corrected version of 11 December 2026 withdrew that conclusion. The present version replaces both with one comparison: May against neighbouring months of the same year. It no longer uses December as the reference, because December counts are incomplete from 2018. It drops the models, tests and explanations that this comparison does not need. Earlier versions are kept in the repository under the tags v1.0-as-posted and v2.0-corrected, and CORRECTIONS.md there lists the corrected items.
+This is a corrected and rewritten version of the paper first posted on SSRN on 20 July 2026 (abstract 7112321). The first version concluded that suicide data do not support gogatsubyo, which went beyond its results. A corrected version of 11 December 2026 withdrew that conclusion. The present version replaces both. It compares May with March, April and June of the same year. It no longer uses December as the reference, because December counts are incomplete from 2018. It drops the models, tests and explanations that these comparisons do not need. Earlier versions are kept in the repository under the tags v1.0-as-posted and v2.0-corrected, and CORRECTIONS.md there lists the corrected items.
 
 End of Notice.
 
 ## Abstract
 
-Background: Gogatsubyo ("May sickness") is a Japanese term for low mood and loss of motivation in new students and employees some weeks after the April start of the school and business year. We examined whether suicides rise in May beyond the neighbouring months.
+Background: Gogatsubyo ("May sickness") is a Japanese term for low mood and loss of motivation in new students and employees some weeks after the April start of the school and business year. We examined whether suicides are more frequent in May than in the months around it.
 
-Methods: We used national police-based counts of {{suicides|n}} suicides by month from 2009 to 2024. Daily numbers in May were compared with those in April and June, and with those in March, of the same years, by conditional Poisson regression with standard errors clustered by year.
+Methods: We used national police-based counts of {{suicides|n}} suicides by month from 2009 to 2024. Daily numbers in May were compared with those in March, April and June of the same years by conditional Poisson regression, with standard errors clustered by year.
 
-Results: Suicides per day in May were {{all_ages.april_june.ratio|r2}} times those in April and June (95% CI {{all_ages.april_june.ci.0|r2}} to {{all_ages.april_june.ci.1|r2}}) and {{all_ages.march.ratio|r2}} times those in March ({{all_ages.march.ci.0|r2}} to {{all_ages.march.ci.1|r2}}). Against April and June, the ratio was {{ages.under_20.april_june.ratio|r2}} ({{ages.under_20.april_june.ci.0|r2}} to {{ages.under_20.april_june.ci.1|r2}}) under age 20 and {{ages.20_29.april_june.ratio|r2}} ({{ages.20_29.april_june.ci.0|r2}} to {{ages.20_29.april_june.ci.1|r2}}) at ages 20 to 29. For suicides linked to work problems at ages 20 to 29 it was {{reasons.work_20_29.april_june.ratio|r2}} ({{reasons.work_20_29.april_june.ci.0|r2}} to {{reasons.work_20_29.april_june.ci.1|r2}}).
+Results: In all ages, suicides per day in May were {{all_ages.march.ratio|r2}} times those in March (95% CI {{all_ages.march.ci.0|r2}} to {{all_ages.march.ci.1|r2}}), {{all_ages.april.ratio|r2}} ({{all_ages.april.ci.0|r2}} to {{all_ages.april.ci.1|r2}}) times those in April and {{all_ages.june.ratio|r2}} ({{all_ages.june.ci.0|r2}} to {{all_ages.june.ci.1|r2}}) times those in June. Against June, the ratio was {{ages.under_20.june.ratio|r2}} ({{ages.under_20.june.ci.0|r2}} to {{ages.under_20.june.ci.1|r2}}) under age 20, {{ages.20_29.june.ratio|r2}} ({{ages.20_29.june.ci.0|r2}} to {{ages.20_29.june.ci.1|r2}}) at ages 20 to 29 and {{ages.30_over.june.ratio|r2}} ({{ages.30_over.june.ci.0|r2}} to {{ages.30_over.june.ci.1|r2}}) at 30 or older. For suicides linked to work problems at ages 20 to 29 it was {{reasons.work_20_29.june.ratio|r2}} ({{reasons.work_20_29.june.ci.0|r2}} to {{reasons.work_20_29.june.ci.1|r2}}).
 
-Conclusions: Suicides in Japan were frequent in May, but not clearly more so than in the months around it, and not at the ages of most new students and employees. The data do not identify new students or employees, and suicide counts say nothing about milder distress.
+Conclusions: Suicides in Japan were about as frequent in May as in March and April, and more frequent than in June. No clear rise in May alone was seen in all ages or at the ages of most new students and employees, although small rises cannot be excluded. The data do not identify new students or employees, and suicide counts say nothing about milder distress.
 
 Keywords: gogatsubyo; May sickness; suicide; seasonality; Japan.
 
@@ -30,9 +30,9 @@ Keywords: gogatsubyo; May sickness; suicide; seasonality; Japan.
 
 In Japan the school and business year starts in April. Gogatsubyo, literally "May sickness", is a popular name for low mood and loss of motivation in new students and employees some weeks later. In a survey by a private company, 53% of 300 working members of an online panel said they had experienced it [1]. A study of nursing students measured it with a questionnaire in June and September [2].
 
-Suicides are most frequent in spring in many countries, including Japan [3]. A high number in May is therefore not by itself a sign of gogatsubyo. Among people aged 6 to 26 in Japan, suicides of school-age children rose sharply when school terms began in April and September, a pattern not seen at ages 18 to 26 [4].
+Suicides are most frequent in spring in many countries, including Japan [3]. A high number in May is therefore not by itself a sign of gogatsubyo. In Japan, suicides of middle and high school students rose sharply when school terms began in April and September, a pattern not seen at ages 18 to 26 [4].
 
-We ask whether suicides in May exceed those in the neighbouring months of the same year, in all ages, in young people, and among suicides linked to work or school problems.
+We ask whether suicides in May exceed those in March, April and June of the same year, in all ages, in young people, and among suicides linked to work or school problems.
 
 ## Methods
 
@@ -42,39 +42,39 @@ The Ministry of Health, Labour and Welfare publishes monthly numbers of suicides
 
 ### Comparison
 
-We divided the number of suicides by the number of days in the month. May was compared with April and June together, the months before and after it, and with March, the month with the highest number. The ratio was estimated by Poisson regression conditional on the total of each year, so that only months of the same year are compared. Changes between years, in numbers or in recording, therefore do not enter the ratio. Standard errors were clustered by year, and 95% confidence intervals used the t distribution with 15 degrees of freedom.
+We divided the number of suicides by the number of days in the month. May was compared in turn with March, the month with the highest number in all ages, and with April and June, the months before and after it. The ratio was estimated by Poisson regression conditional on the total of the two months in each year, so that only months of the same year are compared. Changes between years, in numbers or in recording, therefore do not enter the ratio. Standard errors were clustered by year. The 95% confidence intervals used the t distribution with degrees of freedom one less than the number of years.
 
-The same comparison was made under age 20, at ages 20 to 29 and at 30 or older. It was also made for suicides linked to work problems (all ages and 20 to 29) and to school problems (all ages, under 20, and 20 to 29). Two sensitivity analyses left out 2020 to 2023, the years of the COVID-19 pandemic, and used suicides in the Vital Statistics for 2015 to 2024 [7]. The intervals are not adjusted for the number of comparisons.
+The same comparisons were made under age 20, at ages 20 to 29 and at 30 or older. They were also made for suicides linked to work problems (all ages and 20 to 29) and to school problems (all ages, under 20, and 20 to 29). Two sensitivity analyses left out 2020 to 2023, the years of the COVID-19 pandemic, and used suicides in the Vital Statistics for 2015 to 2024 [7]. The intervals are not adjusted for the number of comparisons.
 
 ### Changes from earlier versions
 
-The analyses were not registered. They were fixed in writing before they were run, but after the results of the earlier versions were known. Those included the comparison of May with March. The comparison with April and June had not been made before, although the monthly rates had been published. The earlier versions also gave ratios for six kinds of problems and eight age groups with December as the reference. They are not repeated here.
+The analyses were not registered. They were fixed in writing before they were run, but after the results of the earlier versions were known. An audit in December 2026 had already compared May with other months by age group. The plan combined April and June, which gave a ratio of {{all_ages.april_june.ratio|r2}} ({{all_ages.april_june.ci.0|r2}} to {{all_ages.april_june.ci.1|r2}}) in all ages. After review we show the two months separately, because the ratios to them differed.
+
+The version of 11 December gave ratios for six kinds of problems and eight age groups with December as the reference. It found a larger rise linked to work problems at ages 20 to 29 than at older ages in one of two models. These results are not repeated here.
 
 ## Results
 
-There were {{all_ages.march.case|n}} suicides in May, {{per_day.5|f1}} per day, against {{per_day.3|f1}} in March, {{per_day.4|f1}} in April and {{per_day.6|f1}} in June (Figure 1). March and May had the highest daily numbers and December the lowest.
+There were {{all_ages.march.case|n}} suicides in May, {{per_day.5|f1}} per day, against {{per_day.3|f1}} in March, {{per_day.4|f1}} in April and {{per_day.6|f1}} in June (Figure 1). The daily number in May was {{month_vs_other_months.5.ratio|r2}} times that of the other eleven months together ({{month_vs_other_months.5.ci.0|r2}} to {{month_vs_other_months.5.ci.1|r2}}).
 
-In all ages the ratio of May to April and June was {{all_ages.april_june.ratio|r2}} (95% CI {{all_ages.april_june.ci.0|r3}} to {{all_ages.april_june.ci.1|r3}}). May was above these two months in {{may_above_april_june_years|n}} of 16 years. The ratio to March was {{all_ages.march.ratio|r2}} ({{all_ages.march.ci.0|r2}} to {{all_ages.march.ci.1|r2}}).
+In all ages May did not differ clearly from March or April, and was higher than June (Table 1). The same was seen at age 30 or older. Under age 20, May was higher than March, when numbers were low at that age, but not clearly different from April or June. At ages 20 to 29 May did not differ clearly from any of the three months.
 
-Neither young group had more suicides in May than in April and June (Table 1). Under age 20, May exceeded March (ratio {{ages.under_20.march.ratio|r2}}), but the daily numbers were highest in September and April (Figure 1). At age 30 or older the ratio to April and June was {{ages.30_over.april_june.ratio|r2}} ({{ages.30_over.april_june.ci.0|r2}} to {{ages.30_over.april_june.ci.1|r2}}).
+Suicides linked to work problems were more frequent in May than in June in all ages. At ages 20 to 29 the interval was wide and included an increase of up to {{work_young_upper|n}}% over June. Suicides linked to school problems in all ages were less frequent in May than in March and April, and similar to June.
 
-Suicides linked to work problems were not clearly more frequent in May. At ages 20 to 29 the interval was wide and included an increase of up to {{work_young_upper|n}}% over April and June. Suicides linked to school problems were less frequent in May than in April and June.
-
-The ratio of May to April and June was {{without_2020_2023.april_june.ratio|r2}} ({{without_2020_2023.april_june.ci.0|r2}} to {{without_2020_2023.april_june.ci.1|r2}}) without 2020 to 2023 and {{vital_statistics.april_june.ratio|r2}} ({{vital_statistics.april_june.ci.0|r2}} to {{vital_statistics.april_june.ci.1|r2}}) in the Vital Statistics.
+Without 2020 to 2023 the ratios in all ages were {{without_2020_2023.march.ratio|r2}} ({{without_2020_2023.march.ci.0|r2}} to {{without_2020_2023.march.ci.1|r2}}) to March, {{without_2020_2023.april.ratio|r2}} ({{without_2020_2023.april.ci.0|r2}} to {{without_2020_2023.april.ci.1|r2}}) to April and {{without_2020_2023.june.ratio|r2}} ({{without_2020_2023.june.ci.0|r2}} to {{without_2020_2023.june.ci.1|r2}}) to June. In the Vital Statistics they were {{vital_statistics.march.ratio|r2}} ({{vital_statistics.march.ci.0|r2}} to {{vital_statistics.march.ci.1|r2}}), {{vital_statistics.april.ratio|r2}} ({{vital_statistics.april.ci.0|r2}} to {{vital_statistics.april.ci.1|r2}}) and {{vital_statistics.june.ratio|r2}} ({{vital_statistics.june.ci.0|r2}} to {{vital_statistics.june.ci.1|r2}}).
 
 ## Discussion
 
-May was among the months with the most suicides, but it did not stand out clearly from the months around it. The small difference in all ages came mainly from people aged 30 or older, who are not the group that gogatsubyo describes.
+May belonged to the months with the most suicides, from March to May, and did not stand out from the other two. The lower number in June fits a spring season as well as it fits gogatsubyo. In the two young groups no clear rise in May was seen, but their intervals include rises as large as that in all ages.
 
 This does not show that gogatsubyo does not exist. The term describes low mood and loss of motivation, which suicide counts do not measure. It is said to affect new students and employees, whom these data do not identify. An increase limited to them could be hidden among all people of the same age.
 
 For work problems at ages 20 to 29, the data allow no conclusion. An increase in May is possible, and so is no difference.
 
-This study has four main limitations. First, monthly numbers cannot show changes within a month, for example after the holidays of early May. If distress lasts from May into June, a comparison with June makes the difference smaller. Second, the problems linked to a suicide are judged by the police and are missing for about a quarter. Third, there were only 16 years, so small differences cannot be excluded. Fourth, weather and other seasonal influences were not separated.
+This study has four main limitations. First, monthly numbers cannot show changes within a month, for example after the holidays of early May. Second, the problems linked to a suicide are judged by the police and are missing for about a quarter. Third, there were only 16 years, so small differences cannot be excluded. Fourth, weather and other seasonal influences were not separated.
 
 ## Declarations
 
-**Research conduct and use of AI:** Claude (Anthropic) wrote the code, ran the analyses and drafted the text of all versions under the direction of the author, who chose the topic and approved the work. The first version was prepared with Claude Opus 4.6 and the version of 11 December 2026 with Claude Opus 5.5, after an audit by an OpenAI agent. This version was prepared with Claude Opus 5.6. All versions were revised after comments from Claude and GPT models. None was peer reviewed. The author takes responsibility for the content.
+**Research conduct and use of AI:** Claude (Anthropic) wrote the code, ran the analyses and drafted the text of all versions under the direction of the author, who chose the topic and approved the work. The first version was prepared with Claude Opus 4.6 and the version of 11 December 2026 with Claude Opus 5.5, after audits by an OpenAI agent and by Claude. This version was prepared with Claude Opus 5.6. All versions were revised after comments from Claude and GPT models. None was peer reviewed. The author takes responsibility for the content.
 
 **Ethics:** This study used only published numbers of suicides. No individual-level data were accessed. Under the Japanese Ethical Guidelines for Medical and Biological Research Involving Human Subjects (2021; partially amended in 2022, 2023 and 2026), research using only existing information that is not information relating to an individual is not subject to the Guidelines (Chapter 1, Part 3, 1.C(ii)) [8]. No ethics committee review was therefore sought. The study was conducted in accordance with the principles of the Declaration of Helsinki where applicable.
 
@@ -103,6 +103,6 @@ This study has four main limitations. First, monthly numbers cannot show changes
 
 [[Table 1: ../results/table1.md]]
 
-**Figure 1.** Suicides per day by month, 2009 to 2024. May is marked. The vertical scales differ.
+**Figure 1.** Suicides per day by month, 2009 to 2024. May is marked. December is undercounted from 2018. The vertical scales differ.
 
 [[Figure 1: ../results/figure1.png]]

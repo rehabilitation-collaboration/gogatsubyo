@@ -7,7 +7,7 @@ Each row the audit asked to fix, where it was fixed, and what was done.
 | dot-gogatsubyo-01 | Fixed in the analysis | Suicides of unknown age in 2022 to 2024 had been added to the oldest group. They are now counted only in all ages. |
 | dot-gogatsubyo-05 | Fixed in the analysis | The comparison of May with March used a model that the text did not name. All comparisons now use one method, given in Methods. |
 | dot-gogatsubyo-10 | Fixed in the analysis | All months were treated as equally long. Numbers are now per day. |
-| sweep-B-gogatsubyo-01 | Fixed in the analysis | December counts are incomplete from 2018, and December was the reference month. May is now compared with March, April and June. The notice says so. |
+| sweep-B-gogatsubyo-01 | Fixed in the analysis | December counts from 2018 are low relative to the Vital Statistics, and December was the reference month. May is now compared with March, April and June. The notice says so. |
 | sweep-C-gogatsubyo-01 | Fixed in the analysis | Standard errors that allow for correlated months were said to confirm the results, but only unchanged estimates were shown. Standard errors are now clustered by year in every comparison. |
 | sweep-C-gogatsubyo-02 | Fixed in the analysis | The change in recording rules in 2022 was said not to matter, but it changed some results by kind of problem. Only months of the same year are now compared. |
 | sweep-C-gogatsubyo-03 | Fixed in the analysis | December was chosen as the reference because it was the lowest month in the same data. It is no longer the reference. |

@@ -2,7 +2,9 @@
 
 A 16-Year Analysis of Monthly Suicide Patterns in Japan
 
-**Corrected version (December 2026).** The changes from the version first posted on SSRN (abstract ID 7112321) are listed in the Correction Notice of the manuscript. The original version is kept under the tag `v1.0-as-posted`.
+**Corrected and rewritten (December 2026).** The present version of the paper, its code and results are in [`v3/`](v3/README.md), and [`CORRECTIONS.md`](CORRECTIONS.md) lists what was corrected. The version first posted on SSRN (abstract 7112321) is kept under the tag `v1.0-as-posted`, and the corrected version of 11 December 2026 under `v2.0-corrected`.
+
+Everything below this notice, and the files outside `v3/` other than `CORRECTIONS.md` and `data/`, belong to those earlier versions and are kept unchanged for the record.
 
 ## Overview
 

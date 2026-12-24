@@ -13,7 +13,7 @@ python -I -B v3/report.py &&
 python -I v3/paper/build.py
 ```
 
-`run.py` writes `results/results.json`. `report.py` makes the table and the figure. `paper/build.py` fills the numbers into
+`run.py` writes `results/results.json`. `report.py` makes the tables and the figure. `paper/build.py` fills the numbers into
 `paper/template.md` and writes the manuscript and its PDF.
 
 ## Data

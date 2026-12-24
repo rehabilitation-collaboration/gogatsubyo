@@ -19,7 +19,7 @@ Each row the audit asked to fix, where it was fixed, and what was done.
 | sweep-E-gogatsubyo-01 | Corrected in the text | A lack of difference between May and March was taken to show one spring peak. The text now reports the ratios with intervals and does not say this. |
 | sweep-E-gogatsubyo-02 | Corrected in the text | Most university entrants are younger than 20, but only ages 20 to 29 were taken as the group concerned. Both groups are now reported. |
 | sweep-E-gogatsubyo-03 | Corrected in the text | The rise in suicides linked to work problems was left out of the conclusions. It is now in the abstract with its interval. |
-| sweep-D-gogatsubyo-05 | Corrected in the text | Suicides under age 20 were said to follow the general spring pattern. The text now says that they were highest in September and April. |
+| sweep-D-gogatsubyo-05 | Corrected in the text | Suicides under age 20 were said to follow the general spring pattern. The text no longer says so. |
 | sweep-F-gogatsubyo-01 | Corrected in the text | Suicides without a known reason were left out without saying so. Methods give their number. |
 | sweep-I-gogatsubyo-01 | Corrected in the text | The study was called the first test of gogatsubyo. The claim is removed, and an earlier survey is cited. |
 | sweep-I-gogatsubyo-02 | Corrected in the text | Three studies were said to agree with the results although they differ or concern something else. Two are now cited only for what they found. |
@@ -45,7 +45,7 @@ Each row the audit asked to fix, where it was fixed, and what was done.
 | sweep-D-gogatsubyo-02 | Claim removed | December was said to be always the lowest month, and May always among the top two. Neither held in every year. The statements are removed. |
 | sweep-D-gogatsubyo-04 | Claim removed | The captions of two figures described other figures. The figures are replaced. |
 | sweep-A-gogatsubyo-01 | Claim removed | The tables were said not to give numbers by sex and reason before 2022. They do. The statement is removed. |
-| sweep-A-gogatsubyo-02 | Claim removed | The rise linked to work problems was said not to be specific to young adults, without a test. The version of 11 December tested it and found a larger rise at ages 20 to 29 in one of two models. Methods say so, and the results are not repeated. |
+| sweep-A-gogatsubyo-02 | Claim removed | The rise linked to work problems was said not to be specific to young adults, without a test. The version of 11 December tested it and found a larger rise at ages 20 to 29 in one of two models. Table 2 says so, and the test is not repeated. |
 | sweep-I-gogatsubyo-03 | Claim removed | An explanation of the spring peak was cited to works that do not contain it. The passage is removed. |
 | sweep-I-gogatsubyo-04 | Claim removed | A work of 1897 was cited for a spring peak although it describes a summer peak. The citation is removed. |
 | sweep-I-gogatsubyo-06 | Claim removed | One paper was cited for a definition of gogatsubyo that it does not give. It is no longer cited. |
